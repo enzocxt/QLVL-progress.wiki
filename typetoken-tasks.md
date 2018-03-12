@@ -1,5 +1,7 @@
 ### typetoken model
 * modify matrix save methods. Save row words to ids mapping, column words to ids mapping and scipy/numpy matrix into one file (currently decided to be json or csv file).
+  * csv file format
+  * json file format (solve double quotes problem)
   * compare these two file formats. Which one is better for storing matrices (time cost, file size, etc.)?
   * Kris' trick. Sort words by frequency to save space for matrix file.
 
