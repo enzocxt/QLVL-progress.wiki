@@ -57,13 +57,12 @@ cosMTX = SquareMatrix.load(cos_fname)
 ```
 File size comparison:
 
-| matrix | dimension | num of digits | size |
-| ------ | --------- | ------------- | ---- |
-| ..wwmx.cos.json | 3752 X 3752 | 17 | 1.6 G |
-| ..wwmx.cos.json | 3742 X 3752 | 8 | 1.1 G |
-| ..ccmx.cos.json | 9022 X 9022 | 17 | 289 M |
-| ..ccmx.cos.json | 9022 X 9022 | 8 | 201 M |
-#### Questions
-1. ItemFreqManager.make_item_freq(form='word')
-Do not provide output file name for this method. Is it better to use the FrequencyDict.save() method to save the FrequencyDict object?
-And when saving the FrequencyDict object to file, we have to consider about the file format (default 'json') and encoding format ('UTF-8', etc.). Also when loading the object from file, we have to know the file encoding format beforehand.
+| matrix | dimension | num of digits | size | time cost |
+| ------ | --------- | ------------- | ---- | --------- |
+| ..wwmx.cos.json | 3752 X 3752 | 17 | 1.6 G | 204s |
+| ..wwmx.cos.json | 3742 X 3752 | 8 | 1.1 G | 134s |
+| ..wwmx.cos.npy | 3752 X 3752 | - | 622 M | 1.3s |
+| ..ccmx.cos.json | 9022 X 9022 | 17 | 289 M | 35s |
+| ..ccmx.cos.json | 9022 X 9022 | 8 | 201 M | 22s |
+| ..ccmx.cos.json | 9022 X 9022 | - | 108 M | 0.1s |
+
