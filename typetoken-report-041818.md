@@ -16,7 +16,8 @@ There is no need to provide sorting order of frequency list.
 The raw frequency dict in FrequencyDict class is a python dictionary. 
 And a pandas dataframe is also provided in the class. 
 The sorting order (only) relates to the pandas dataframe when selecting items.
-So when making frequency list, we can skip the sorting order (default order is frequency descending). 
+So when making frequency list, we can skip the sorting order 
+(default order is frequency descending). 
 And users can check and reset the order later. 
 '''
 
