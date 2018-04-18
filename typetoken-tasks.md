@@ -32,7 +32,10 @@
     * file size comparison (different indents, float decimal points)
   * compare these two file formats. Which one is better for storing matrices (time cost, file size, etc.)?
   * Kris' trick. Sort words by frequency to save space for matrix file.
-
+#### Questions
+1. ItemFreqManager.make_item_freq(form='word')
+Do not provide output file name for this method. Is it better to use the FrequencyDict.save() method to save the FrequencyDict object?
+And when saving the FrequencyDict object to file, we have to consider about the file format (default 'json') and encoding format ('UTF-8', etc.). Also when loading the object from file, we have to know the file encoding format beforehand.
 ### tokenclouds model
 * R code of tokenclouds model. Transfer it to python and integrate into python tokenclouds.
 * The visualization tokenclouds model (working by Thomas) needs right input formats. This would be interfaces between visualization model and python tokenclouds model.
