@@ -35,7 +35,7 @@ df.head()
 
 newfreqDict = FrequencyDict(df, encoding=freqDict.encoding)
 ```
-##### 2. 
+##### 2. Save and load matrix by json format
 ```python
 ...
 word_fname = ".../Brown_wpr-art.NounsLowercase.minfreq10.nodefreq"
@@ -55,6 +55,13 @@ cos_fname = ".../Brown_wpr-art.wwmx.cos.json"
 cosMTX = SquareMatrix.load(cos_fname)
 ...
 ```
+File size comparison:
+| matrix | dimension | num of digits | size |
+| ------ | --------- | ------------- | ---- |
+| ..wwmx.cos.json | 3752 X 3752 | 17 | 1.6 G |
+| ..wwmx.cos.json | 3742 X 3752 | 8 | 1.1 G |
+| ..ccmx.cos.json | 9022 X 9022 | 17 | 289 M |
+| ..ccmx.cos.json | 9022 X 9022 | 8 | 201 M |
 #### Questions
 1. ItemFreqManager.make_item_freq(form='word')
 Do not provide output file name for this method. Is it better to use the FrequencyDict.save() method to save the FrequencyDict object?
