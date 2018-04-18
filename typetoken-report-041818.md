@@ -56,6 +56,7 @@ cosMTX = SquareMatrix.load(cos_fname)
 ...
 ```
 File size comparison:
+
 | matrix | dimension | num of digits | size |
 | ------ | --------- | ------------- | ---- |
 | ..wwmx.cos.json | 3752 X 3752 | 17 | 1.6 G |
