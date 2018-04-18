@@ -63,16 +63,71 @@ cos_fname = ".../Brown_wpr-art.wwmx.cos.json"
 cosMTX = SquareMatrix.load(cos_fname)
 ...
 ```
-File size comparison:
+...wcmx.pmi.json
+
+            {
+                "meta-data": {
+                    "corpus-name": "Brown_wpr-art",
+                    "settings": {...}
+                },
+                "matrix-data": {
+                    "row-dict": {
+                        "rowid2item": [...],
+                        "row-freq-dict": {...}
+                    },
+                    "col-dict": {
+                        "colid2item": [...],
+                        "col-freq-dict": {...}
+                    },
+                    "matrix": {
+                        "1765":{
+                            "16606": 2.726213910671469,
+                            ...
+                        },
+                        "3724":{...},
+                        ...
+                }
+            }
+
+...wwmx.cos.json
+
+            {
+                "meta-data": {...},
+                "matrix-data": {
+                    ...
+                    "matrix": {
+                        "0": [1.00000000000000013, 0.06679550377945664, ...],
+                        ...
+                    }
+                }
+            }
+
+...wwmx.cos.json.8digits
+
+            {
+                "meta-data": {...},
+                "matrix-data": {
+                    ...
+                    "matrix": {
+                        "0": ["1.0", "0.06679550r", ...],
+                        ...
+                    }
+                }
+            }
+
+File comparison:
 
 | matrix | dimension | num of digits | size | time cost |
 | ------ | --------- | ------------- | ---- | --------- |
-| ..wwmx.cos.json | 3752 X 3752 | 17 | 280M | 35s |
-| ..wwmx.cos.json | 3742 X 3752 | 8 | 201M | 22s |
-| ..wwmx.cos.npy | 3752 X 3752 | - | 108M | 0.1s |
-| ..ccmx.cos.json | 9022 X 9022 | 17 | 1.6G | 204s |
-| ..ccmx.cos.json | 9022 X 9022 | 8 | 1.1G | 134s |
-| ..ccmx.cos.npy | 9022 X 9022 | - | 622M | 1.3s |
+| ...wwmx.cos.json | 3752 X 3752 | 17 | 280M | 35s |
+| ...wwmx.cos.json | 3742 X 3752 | 8 | 201M | 22s |
+| ...wwmx.cos.npy | 3752 X 3752 | - | 108M | 0.1s |
+| ...ccmx.cos.json | 9022 X 9022 | 17 | 1.6G | 204s |
+| ...ccmx.cos.json | 9022 X 9022 | 8 | 1.1G | 134s |
+| ...ccmx.cos.npy | 9022 X 9022 | - | 622M | 1.3s |
+
 ##### Questions
 1. What would the dimensions of cosine similarity matrices be?  
 If the dimension would often be dozens of thousands (x0,000), the size of matrices would be several GB.
+2. Would cosine similarity matrices be reused (frequently)? (Are PMI matrices more frequently reused?)  
+We could save a cosine matrix as numpy ndarray and store the meta information of including the filename of this _...cos.npy_ matrix into a json file.
