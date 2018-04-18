@@ -1,6 +1,6 @@
-### typetoken
-#### Progress
-##### 1. Select target words and context words.
+## typetoken
+### Progress
+#### 1. Select target words and context words.
 In original tutorial:
 ```shell
 $ grep -P "^[a-z][a-z]+/N.*\t\d\d+" Brown_wpr-art.tokfreq > Brown_wpr-art.NounsLowercase.minfreq10.tokfreq
@@ -10,7 +10,15 @@ $ tail -1239 Brown_wpr-art.minfreq10.tokfreq > Brown_wpr-art.minfreq10.without50
 In new typetoken model:
 ```python
 ifman = ItemFreqManager(corpus_name, settings)
-freqDict = ifman.make_item_freq(form=form, prog_bar=False)
+freqDict = ifman.make_item_freq(form=form)
+'''
+There is no need to provide sorting order of frequency list. 
+The raw frequency dict in FrequencyDict class is a python dictionary. 
+And a pandas dataframe is also provided in the class. 
+The sorting order (only) relates to the pandas dataframe when selecting items.
+So when making frequency list, we can skip the sorting order (default order is frequency descending). 
+And users can check and reset the order later. 
+'''
 
 # Brown_wpr-art.NounsLowercase.minfreq10.nodefreq
 fd1 = freqDict[freqDict.freq >= 10]
@@ -35,7 +43,7 @@ df.head()
 
 newfreqDict = FrequencyDict(df, encoding=freqDict.encoding)
 ```
-##### 2. Save and load matrix by json format
+#### 2. Save and load matrix by json format
 ```python
 ...
 word_fname = ".../Brown_wpr-art.NounsLowercase.minfreq10.nodefreq"
@@ -59,10 +67,12 @@ File size comparison:
 
 | matrix | dimension | num of digits | size | time cost |
 | ------ | --------- | ------------- | ---- | --------- |
-| ..wwmx.cos.json | 3752 X 3752 | 17 | 1.6 G | 204s |
-| ..wwmx.cos.json | 3742 X 3752 | 8 | 1.1 G | 134s |
-| ..wwmx.cos.npy | 3752 X 3752 | - | 622 M | 1.3s |
-| ..ccmx.cos.json | 9022 X 9022 | 17 | 289 M | 35s |
-| ..ccmx.cos.json | 9022 X 9022 | 8 | 201 M | 22s |
-| ..ccmx.cos.json | 9022 X 9022 | - | 108 M | 0.1s |
-
+| ..wwmx.cos.json | 3752 X 3752 | 17 | 280M | 35s |
+| ..wwmx.cos.json | 3742 X 3752 | 8 | 201M | 22s |
+| ..wwmx.cos.npy | 3752 X 3752 | - | 108M | 0.1s |
+| ..ccmx.cos.json | 9022 X 9022 | 17 | 1.6G | 204s |
+| ..ccmx.cos.json | 9022 X 9022 | 8 | 1.1G | 134s |
+| ..ccmx.cos.npy | 9022 X 9022 | - | 622M | 1.3s |
+##### Questions
+1. What would the dimensions of cosine similarity matrices be?  
+If the dimension would often be dozens of thousands (x0,000), the size of matrices would be several GB.
