@@ -2,6 +2,9 @@
 * Reorder a matrix based 'freq' or 'alpha' sorting order for row or column. This method would help users to reorder the matrix and the rowDict or colDict based on an order 'freq' or 'alpha'.
 For example, if the rowDict of a matrix is sorted on 'freq' descending order, then you can use this method to reorder rowDict by 'alpha' order and of course the real matrix by the new rowDict.
 
+* Method: Matrix.is_item_in_row(), Matrix.is_item_in_col().
+Check whether an item is in the rowDict or colDict of a matrix.
+
 * modify matrix save methods. Save row words to ids mapping, column words to ids mapping and scipy/numpy matrix into one file (currently decided to be json or csv file).
   * csv file format
   * json file format: currently view, json format would be a better choice. Since we could also save meta information into the file as we save the matrix. If we save _settings_ and _corpus name_ into matrix file, we could derive the settings based on which this matrix was generated. And also we can save row and column item frequency dicts into the file. Based on these data, we could generate the original matrix object.
