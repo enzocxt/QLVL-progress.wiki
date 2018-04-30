@@ -1,0 +1,3 @@
+####
+getTokenVectors() calculates the token-context position vectors for each token and save to files (corresponding to input file). Take "BrownNounsFull" for example of project name. This method outputs a folder "BrownNounsFull-tcFiles" which consists of all token-context position vectors in each file, a file "BrownNounsFull.tcfnames" to record these file names, and "BrownNounsFull.cxtFreq" and "BrownNounsFull.wrdFreq" files.
+tc2tcmx() produces "BrownNounsFull.x.boolean.tcmx" token-context matrices for each type and "BrownNounsFull.tcmxfnames" to record these file names.
