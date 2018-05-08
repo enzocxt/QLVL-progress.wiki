@@ -1,4 +1,6 @@
 ### typetoken model
+#### tasks and problems
+* automatically load default configuration file which is in the directory of typetoken module.
 * Reorder a matrix based 'freq' or 'alpha' sorting order for row or column. This method would help users to reorder the matrix and the rowDict or colDict based on an order 'freq' or 'alpha'.
 For example, if the rowDict of a matrix is sorted on 'freq' descending order, then you can use this method to reorder rowDict by 'alpha' order and of course the real matrix by the new rowDict.
 
