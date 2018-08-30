@@ -1,5 +1,5 @@
 [KeyedVectors/Word2VecKeyedVectors](https://radimrehurek.com/gensim/models/keyedvectors.html#gensim.models.keyedvectors.KeyedVectors)
-## class gensim.models.keyedvectors.Word2VecKeyedVectors(vector_size)
+## class Word2VecKeyedVectors(vector_size)
 ### add(entities, weights, replace=False)
 Append entities and theirs vectors in a manual way. If some entity is already in the vocabulary, the old vector is kept unless replace flag is True.
 
