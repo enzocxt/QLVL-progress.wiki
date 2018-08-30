@@ -2,6 +2,13 @@
 
 [KeyedVectors/Word2VecKeyedVectors](https://radimrehurek.com/gensim/models/keyedvectors.html#gensim.models.keyedvectors.KeyedVectors)
 
+## any2utf8 & any2unicode
+[any2utf8()](https://github.com/RaRe-Technologies/gensim/blob/develop/gensim/utils.py)  
+Convert a unicode or bytes string in the given encoding into a utf8 bytestring.
+
+[any2unicode](https://github.com/RaRe-Technologies/gensim/blob/develop/gensim/utils.py)  
+Convert `text` (bytestring in given encoding or unicode) to unicode.
+
 ## class Word2VecKeyedVectors(vector_size)
 ### add(entities, weights, replace=False)
 Append entities and theirs vectors in a manual way. If some entity is already in the vocabulary, the old vector is kept unless replace flag is True.
