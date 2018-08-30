@@ -1,3 +1,4 @@
+[Word2Vec](https://radimrehurek.com/gensim/models/word2vec.html#gensim.models.word2vec.Word2Vec)
 [KeyedVectors/Word2VecKeyedVectors](https://radimrehurek.com/gensim/models/keyedvectors.html#gensim.models.keyedvectors.KeyedVectors)
 ## class Word2VecKeyedVectors(vector_size)
 ### add(entities, weights, replace=False)
