@@ -1,4 +1,5 @@
-### install a Python2 kernel in Python3 VENV
+### Install a Python2 kernel in Python3 VENV
+[Install Kernels](https://ipython.readthedocs.io/en/stable/install/kernel_install.html)[Jupyter Directories](https://jupyter.readthedocs.io/en/latest/projects/jupyter-directories.html)
 ```
 (PY3_VENV) enzocxt@Ubuntu-KUL:~$ python -m ipykernel install --user --name PY3_VENV --display-name "Python3(PY3_VENV)"
 Installed kernelspec PY3_VENV in /home/enzocxt/.local/share/jupyter/kernels/py3_venv
