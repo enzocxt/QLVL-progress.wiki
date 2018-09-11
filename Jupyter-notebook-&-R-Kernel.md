@@ -3,8 +3,21 @@
 [Jupyter Directories](https://jupyter.readthedocs.io/en/latest/projects/jupyter-directories.html)
 
 In every Python virtual environment, you can install a jupyter kernel. With __`--user`__ parameter, the kernels will be installed for the local user. 
+```
+(PY3_VENV) enzocxt@Ubuntu-KUL:~$ python -m ipykernel install --user
+Installed kernelspec python3 in /home/enzocxt/.local/share/jupyter/kernels/python3
+(PY3_VENV) enzocxt@Ubuntu-KUL:~$ python -m ipykernel install --user --name PY3_VENV --display-name "Python3(PY3_VENV)"
+Installed kernelspec PY3_VENV in /home/enzocxt/.local/share/jupyter/kernels/py3_venv
+(PY_VENV) enzocxt@Ubuntu-KUL:~$ python -m ipykernel install --user --name PY_VENV --display-name "Python2(PY_VENV)"
+Installed kernelspec PY_VENV in /home/enzocxt/.local/share/jupyter/kernels/py_venv
+```
 
 The __`--prefix`__ parameter will help jupyter create a kernel in the path of `--prefix/share/jupyter/kernels/python3`.  
+There is also a path in `/home/enzocxt/Project/VENV/PY3_VENV/share/jupyter/kernels`. So you can use `--prefix` parameter to set the store path of a new kernel to this path.
+```
+(PY3_VENV) enzocxt@Ubuntu-KUL:~/Projects/VENV/PY3_VENV$ python -m ipykernel install --prefix=/home/enzocxt/Projects/VENV/PY3_VENV/ --name python2 --display-name "Python 2"
+Installed kernelspec python2 in /home/enzocxt/Projects/VENV/PY3_VENV/share/jupyter/kernels/python2
+```
 
 So a good way to create a Python2 kernel for Python3 virtualenv is: activate Python 2 virtual environment, execute ipykernel command to create a kernel with the Python 3 virtualenv path as the parameter `--prefix`
 ```
@@ -12,20 +25,18 @@ So a good way to create a Python2 kernel for Python3 virtualenv is: activate Pyt
 Installed kernelspec python2 in /home/enzocxt/Projects/VENV/PY3_VENV/share/jupyter/kernels/python2
 ```
 
-A jupyter kernel (which is a folder of files) is movable. After installing a kernel and putting it somewhere, you can copy it to the path you want. So a good way to create a Python2 kernel for Python3 virtualenv could also be: 
+A jupyter kernel (which is a folder of files) is movable. After installing a kernel and putting it somewhere, you can copy it to the path you want. 
+```
+~/.local/share/jupyter/kernels$ ls python2
+kernel.json  logo-32x32.png  logo-64x64.png
+```
+So a good way to create a Python2 kernel for Python3 virtualenv could also be: 
 ```
 (PY_VENV) enzocxt@Ubuntu-KUL:~$ python -m ipykernel install --prefix=/home/enzocxt/.local --name python2 --display-name "Python 2 (PY_VENV)"
 Installed kernelspec python2 in /home/enzocxt/.local/share/jupyter/kernels/python2
 (PY_VENV) enzocxt@Ubuntu-KUL:~$ cp -r ~/.local/share/jupyter/kernels/python2 ~/Projects/VENV/PY3_VENV/share/jupyter/kernels/python2
 ```
-```
-(PY3_VENV) enzocxt@Ubuntu-KUL:~$ python -m ipykernel install --user --name PY3_VENV --display-name "Python3(PY3_VENV)"
-Installed kernelspec PY3_VENV in /home/enzocxt/.local/share/jupyter/kernels/py3_venv
-(PY_VENV) enzocxt@Ubuntu-KUL:~$ python -m ipykernel install --user --name PY_VENV --display-name "Python2(PY_VENV)"
-Installed kernelspec PY_VENV in /home/enzocxt/.local/share/jupyter/kernels/py_venv
-(PY3_VENV) enzocxt@Ubuntu-KUL:~$ python -m ipykernel install --user
-Installed kernelspec python3 in /home/enzocxt/.local/share/jupyter/kernels/python3
-```
+
 Example of kernel.json
 ```
 {
@@ -41,15 +52,30 @@ Example of kernel.json
 }
 ```
 
-
-
-There is also a path in `/home/enzocxt/Project/VENV/PY3_VENV/share/jupyter/kernels`. So you can use `--prefix` parameter to set the store path of a new kernel to this path.
-```
-(PY3_VENV) enzocxt@Ubuntu-KUL:~/Projects/VENV/PY3_VENV$ python -m ipykernel install --prefix=/home/enzocxt/Projects/VENV/PY3_VENV/ --name python2 --display-name "Python 2"
-Installed kernelspec python2 in /home/enzocxt/Projects/VENV/PY3_VENV/share/jupyter/kernels/python2
-```
-
 ### R Install
+Download a R source package, and extract it. Enter in and:
+```
+$ ./configure
+...
+$ make
+...
+enzocxt@Ubuntu-KUL:~/.local/packages/R-3.4.4$ ln -s /home/enzocxt/.local/bin/R /home/enzocxt/.local/packages/R-3.4.4/bin/R
+```
+Then if the path `/home/enzocxt/.local/bin` in the system paths, there is a local R to use.  
+Follow steps in [Installation of IRkernel](https://irkernel.github.io/installation/) using this R.  
+```
+> IRkernel::installspec()
+Error in IRkernel::installspec() :
+  jupyter-client has to be installed but “jupyter kernelspec --version” exited with code 127.
+```
+This error came out because there is no `jupyter` existing in your system. Since we only have jupyter in Python virtual environments. But we can create a link file in `/home/enzocxt/.local/bin` or even `/usr/local/bin` (if the previous one is not in system paths) by the jupyter in Python virtualenv.  
+Then when we go to R and install jupyter kernelspec again, R will find a jupyter.
+```
+> IRkernel::installspec()
+[InstallKernelSpec] Installed kernelspec ir in /home/enzocxt/.local/share/jupyter/kernels/ir
+```
+After creation of R kernel, we can move this kernel to our Python virtualenv. And we can use it in Python virtualenv.
+
 ```
 make[3]: Leaving directory '/tmp/RtmpXBHWNx/R.INSTALL50d0761b6e41/mgcv/src'
 installing to /home/enzocxt/.local/packages/R-3.4.4/library/mgcv/libs
