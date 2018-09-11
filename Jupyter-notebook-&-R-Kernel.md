@@ -77,6 +77,29 @@ Then when we go to R and install jupyter kernelspec again, R will find a jupyter
 After creation of R kernel, we can move this kernel to our Python virtualenv. And we can use it in Python virtualenv.
 
 ### Installation error
+#### tar error
+On `aardvark` folder in which symlink cannot be created, errors turn out.  
+```
+root@r2d2:/home/aardvark/tools/.local/packages# tar zxf R-3.4.4.tar.gz 
+tar: R-3.4.4/src/library/Recommended/cluster.tgz: Cannot create symlink to `cluster_2.0.6.tar.gz': Operation not supported
+tar: R-3.4.4/src/library/Recommended/class.tgz: Cannot create symlink to `class_7.3-14.tar.gz': Operation not supported
+tar: R-3.4.4/src/library/Recommended/survival.tgz: Cannot create symlink to `survival_2.41-3.tar.gz': Operation not supported
+tar: R-3.4.4/src/library/Recommended/MASS.tgz: Cannot create symlink to `MASS_7.3-49.tar.gz': Operation not supported
+tar: R-3.4.4/src/library/Recommended/codetools.tgz: Cannot create symlink to `codetools_0.2-15.tar.gz': Operation not supported
+tar: R-3.4.4/src/library/Recommended/lattice.tgz: Cannot create symlink to `lattice_0.20-35.tar.gz': Operation not supported
+tar: R-3.4.4/src/library/Recommended/Matrix.tgz: Cannot create symlink to `Matrix_1.2-12.tar.gz': Operation not supported
+tar: R-3.4.4/src/library/Recommended/nlme.tgz: Cannot create symlink to `nlme_3.1-131.1.tar.gz': Operation not supported
+tar: R-3.4.4/src/library/Recommended/mgcv.tgz: Cannot create symlink to `mgcv_1.8-23.tar.gz': Operation not supported
+tar: R-3.4.4/src/library/Recommended/rpart.tgz: Cannot create symlink to `rpart_4.1-13.tar.gz': Operation not supported
+tar: R-3.4.4/src/library/Recommended/KernSmooth.tgz: Cannot create symlink to `KernSmooth_2.23-15.tar.gz': Operation not supported
+tar: R-3.4.4/src/library/Recommended/boot.tgz: Cannot create symlink to `boot_1.3-20.tar.gz': Operation not supported
+tar: R-3.4.4/src/library/Recommended/foreign.tgz: Cannot create symlink to `foreign_0.8-69.tar.gz': Operation not supported
+tar: R-3.4.4/src/library/Recommended/nnet.tgz: Cannot create symlink to `nnet_7.3-12.tar.gz': Operation not supported
+tar: R-3.4.4/src/library/Recommended/spatial.tgz: Cannot create symlink to `spatial_7.3-11.tar.gz': Operation not supported
+tar: R-3.4.4/tests/Pkgs/pkgA: Cannot create symlink to `xDir/pkg': Operation not supported
+tar: Exiting with failure status due to previous errors
+```
+
 ```
 checking for ICU... yes
 checking for X... ./configure: line 38330: conftest.c: No such file or directory
