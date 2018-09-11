@@ -60,6 +60,14 @@ checking for zlib.h... yes
 checking if zlib version >= 1.2.5... no
 checking whether zlib support suffices... configure: error: zlib library and headers are required
 ```
+Cannot find a solution!
+
+So using R-2.13.0, configure and make successfully.
+```
+Warning message:
+In getDependencies(pkgs, dependencies, available, lib) :
+  package ‘devtools’ is not available (for R version 2.13.0)
+```
 
 Download a R source package, and extract it. Enter in and:
 ```
