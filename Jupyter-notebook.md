@@ -19,8 +19,20 @@ Example of kernel.json
  ]
 }
 ```
+
+```
+(PY3_VENV) enzocxt@Ubuntu-KUL:~$ python -m ipykernel install --user
+Installed kernelspec python3 in /home/enzocxt/.local/share/jupyter/kernels/python3
+```
+
 The __`--prefix`__ parameter will help jupyter create a kernel in the path of `--prefix/share/jupyter/kernels/python3`
 ```
 (PY3_VENV) enzocxt@Ubuntu-KUL:~$ python -m ipykernel install --prefix=/home/enzocxt/.local --name python3 --display-name "Python3(PY3_VENV)"
 Installed kernelspec python3 in /home/enzocxt/.local/share/jupyter/kernels/python3
+```
+
+There is also a path in `/home/enzocxt/Project/VENV/PY3_VENV/share/jupyter/kernels`. So you can use `--prefix` parameter to set the store path of a new kernel to this path.
+```
+(PY3_VENV) enzocxt@Ubuntu-KUL:~/Projects/VENV/PY3_VENV$ python -m ipykernel install --prefix=/home/enzocxt/Projects/VENV/PY3_VENV/ --name python2 --display-name "Python 2"
+Installed kernelspec python2 in /home/enzocxt/Projects/VENV/PY3_VENV/share/jupyter/kernels/python2
 ```
