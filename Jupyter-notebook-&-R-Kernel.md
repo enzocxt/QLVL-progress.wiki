@@ -76,6 +76,15 @@ Then when we go to R and install jupyter kernelspec again, R will find a jupyter
 ```
 After creation of R kernel, we can move this kernel to our Python virtualenv. And we can use it in Python virtualenv.
 
+### Installation error
+```
+checking for ICU... yes
+checking for X... ./configure: line 38330: conftest.c: No such file or directory
+sed: can't read conftest.c: No such file or directory
+no
+configure: error: --with-x=yes (default) and X11 headers/libs are not available
+```
+
 ```
 make[3]: Leaving directory '/tmp/RtmpXBHWNx/R.INSTALL50d0761b6e41/mgcv/src'
 installing to /home/enzocxt/.local/packages/R-3.4.4/library/mgcv/libs
