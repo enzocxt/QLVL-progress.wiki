@@ -53,6 +53,14 @@ Example of kernel.json
 ```
 
 ### R Install
+#### Install R on local
+[`configure: error: zlib library and headers are required`](https://unix.stackexchange.com/questions/343452/how-to-install-r-3-3-1-in-my-own-directory)
+```
+checking for zlib.h... yes
+checking if zlib version >= 1.2.5... no
+checking whether zlib support suffices... configure: error: zlib library and headers are required
+```
+
 Download a R source package, and extract it. Enter in and:
 ```
 $ ./configure
