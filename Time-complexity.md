@@ -1,5 +1,6 @@
 ## Compute distance
 ### sklearn.metrics.pairwise_distances
+Although sklearn method is faster, there is more details in scipy method ([reference])(https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.distance.cdist.html#scipy.spatial.distance.cdist).
 For a 1000 X 10000 dimensions (ppmi) sparse matrix, it is faster if the input is a numpy.ndarray.
 ```
 # ppmimx.toarray()
